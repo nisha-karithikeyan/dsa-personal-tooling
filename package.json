@@ -1,0 +1,21 @@
+{
+  "name": "dudes-dsa",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build:editor": "esbuild static/editor-source.js --bundle --format=iife --outfile=static/editor.js --legal-comments=linked",
+    "build:markdown": "esbuild static/markdown-source.js --bundle --format=iife --outfile=static/markdown.js --legal-comments=linked"
+  },
+  "devDependencies": {
+    "@codemirror/commands": "6.11.2",
+    "@codemirror/lang-python": "6.2.1",
+    "@codemirror/language": "6.13.1",
+    "@codemirror/state": "6.7.6",
+    "@codemirror/view": "6.44.3",
+    "@lezer/highlight": "1.2.5",
+    "codemirror": "6.0.2",
+    "dompurify": "3.5.1",
+    "esbuild": "0.28.2",
+    "marked": "18.4.1"
+  }
+}

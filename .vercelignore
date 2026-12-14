@@ -1,0 +1,11 @@
+instance
+.env
+.env.*
+!.env.example
+.venv
+node_modules
+android
+.git
+__pycache__
+*.zip
+*.apk

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>DUDE'S DSA</title>
+  <link rel="apple-touch-icon" href="/static/logo.png">
+  <link rel="icon" type="image/png" href="/static/logo.png">
+  <link rel="manifest" href="/static/app.webmanifest">
+  <script src="/static/theme.js"></script>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="app-header">
+  <div class="brand"><img src="/static/logo.png" alt=""><div><strong>DUDE’S DSA</strong><small>DSA IN PYTHON</small></div></div>
+  <div class="header-actions">
+    {% if name %}<span class="member-name">{{name}}</span>{% endif %}
+    <button class="icon-button" id="theme-toggle" aria-label="Switch to light mode" aria-pressed="true">☀</button>
+    {% if name %}<button id="account-button" class="icon-button" aria-label="Account and interview plan" aria-haspopup="dialog" title="Account"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 22v-3a8 8 0 0 1 16 0v3"/></svg></button>{% endif %}
+  </div>
+</header>
+{% if not name %}
+<main class="login">
+  <img class="login-logo" src="/static/logo.png" alt="DUDE’S DSA — DSA in Python">
+  <h1>Welcome back</h1><p>Sign in to your practice workspace.</p>
+  <form id="login">
+    <label>Username<input name="name" autocomplete="username" required></label>
+    <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+    <button type="submit">Sign in</button>
+  </form>
+</main>
+{% else %}
+<nav aria-label="Main navigation"><button data-view="Library"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7l2 2 2-2h7v15h-7l-2 2-2-2H3z M12 6v15"/></svg>Library</button><button data-view="Map"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17l7-11 7 11M5 17h14 M3 15h4v4H3z M10 3h4v4h-4z M17 15h4v4h-4z"/></svg>Mind map</button><button data-view="Revision"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8 8 0 1 1 1 7 M4 4v6h6 M12 7v5l3 2"/></svg>Revision</button><button data-view="Analytics"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18 M6 16v-5 M12 16V5 M18 16V8"/></svg>Analytics</button></nav>
+<main id="main"></main>
+{% endif %}
+{% if name %}<dialog id="account-dialog" aria-labelledby="account-title"><div class="account-header"><div><h2 id="account-title">Your account</h2><small id="account-name"></small></div><button id="account-close" class="icon-button" aria-label="Close account">×</button></div><div class="account-session"><button id="logout" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5V3H4v18h10v-2M9 12h12m-5-5 5 5-5 5"/></svg>Sign out</button></div><div id="account-content"></div><p id="account-notice" role="status"></p></dialog>{% endif %}
+<p role="alert" id="error"></p>
+<script src="/static/editor.js"></script>
+<script src="/static/markdown.js"></script>
+<script src="/static/app.js"></script>
+<script src="/static/mobile.js"></script>
+<script src="/static/map.js"></script>
+<script src="/static/learn.js"></script>
+<script src="/static/account.js"></script>
+</body>
+</html>

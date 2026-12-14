@@ -1,0 +1,13 @@
+<!doctype html><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' blob:; worker-src blob:; connect-src 'none'"><script>
+onmessage=e=>{
+ if(e.source!==parent)return;
+ const {source,data}=e.data;
+ const url=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));
+ const worker=new Worker(url);
+ const finish=result=>{worker.terminate();URL.revokeObjectURL(url);clearTimeout(timer);parent.postMessage(result,'*')};
+ const timer=setTimeout(()=>finish({error:'Time limit exceeded.'}),4000);
+ worker.onmessage=e=>finish(e.data);
+ worker.onerror=()=>finish({error:'Interpreter error.'});
+ worker.postMessage(data)
+}
+</script>
